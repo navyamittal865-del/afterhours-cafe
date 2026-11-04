@@ -24,8 +24,128 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <style>
+:root{--bg:#FFF6F3;--card:#fff;--ink:#4A1F2E;--muted:#85616C;--pink:#E8708F;--pink-soft:#FADCE4;--line:#F0CBD5;--veg:#2E9B5B;--nv:#C8343C;--hh:4.3rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:8rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3,.brand,.footer-logo{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.site-header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.navbar{max-width:76rem;margin:0 auto;height:var(--hh);padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem}
+.brand{font-size:1.6rem;text-decoration:none;line-height:1;margin-right:auto}
+.brand span{color:var(--pink)}
+.brand small{display:block;font:600 .6rem 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--muted);margin-top:.3rem}
+.nav-links{display:flex;gap:1.6rem;font-size:.95rem}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--pink)}
+.nav-cta{background:var(--pink);color:#fff;padding:.55rem 1.2rem;border-radius:2rem;text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap}
+.menu-toggle{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+.menu-toggle span{display:block;width:1.5rem;height:2px;background:var(--ink);margin:5px 0}
+@media(max-width:56rem){
+  .menu-toggle{display:block;order:3}
+  .nav-links{display:none;position:absolute;top:var(--hh);left:0;right:0;flex-direction:column;gap:1rem;padding:1.2rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+}
+@media(max-width:30rem){.nav-cta{display:none}}
+.button{display:inline-block;padding:.85rem 1.7rem;border-radius:2rem;text-decoration:none;font-weight:600;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-2px)}
+.button-pink{background:var(--pink);color:#fff}
+.button-outline{border:2px solid var(--ink)}.button-outline:hover{background:var(--ink);color:#fff}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero-image{position:absolute;inset:0;background:#4A1F2E url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(74,31,46,.85),rgba(74,31,46,.35))}
+.hero-content{position:relative;max-width:76rem;width:100%;margin:0 auto;padding:4rem 1.5rem}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.18em;color:var(--pink-soft)}
+.hero h1{font-size:clamp(3rem,10vw,7rem);line-height:1;margin:1rem 0;font-weight:500}
+.hero h1 em{color:var(--pink-soft)}
+.hero-content p{font-size:1.25rem;max-width:30rem;margin:0 0 2rem}
+.hero-handwritten{display:none;position:absolute;right:3rem;bottom:2.5rem;font:italic 1.7rem/1.3 'Playfair Display',serif;transform:rotate(-4deg);text-align:right}
+.hero-handwritten span{color:var(--pink)}
+@media(min-width:64rem){.hero-handwritten{display:block}}
+.story-section{display:grid;max-width:76rem;margin:0 auto;padding:5rem 1.5rem;gap:2.5rem;align-items:center}
+@media(min-width:56rem){.story-section{grid-template-columns:1fr 1fr;gap:5rem}}
+.story-photo img{border-radius:1.5rem 1.5rem 8rem 1.5rem;aspect-ratio:4/5;object-fit:cover;width:100%}
+.section-label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.2em;color:var(--pink);margin-bottom:.8rem}
+.story-copy h2,.menu-heading h2,.ambience-intro h2,.visit-content h2{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:0 0 1.2rem}
+.story-copy p,.ambience-intro p{color:var(--muted);font-size:1.1rem;max-width:30rem}
+.story-decor{margin-top:2rem;display:flex;align-items:center;gap:1rem;color:var(--pink)}
+.decor-flower{font-size:3rem}.decor-note{font:italic 1.2rem/1.3 'Playfair Display',serif;color:var(--muted)}
+.menu-section{background:var(--pink-soft);padding:5rem 1.5rem}
+.menu-heading{max-width:76rem;margin:0 auto 2.5rem;display:grid;gap:1rem;align-items:end}
+@media(min-width:56rem){.menu-heading{grid-template-columns:1.2fr 1fr auto}}
+.menu-heading h2{margin:0}.menu-heading p{margin:0;color:var(--muted)}
+.menu-view-link{font-weight:600;text-decoration:none;border-bottom:2px solid var(--pink);justify-self:start}
+.menu-grid{max-width:76rem;margin:0 auto;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.menu-card{background:var(--card);border-radius:1.2rem;overflow:hidden;text-decoration:none;display:block}
+.menu-image{overflow:hidden}
+.menu-image img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .5s}
+.menu-card:hover img{transform:scale(1.05)}
+.menu-card-info{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem}
+.menu-card h3{margin:0;font-size:1.3rem}
+.menu-card p{margin:.2rem 0 0;font-size:.7rem;letter-spacing:.12em;color:var(--muted)}
+.menu-arrow{color:var(--pink);font-size:1.4rem}
+/* full menu */
+.menu-full{border-top:1px solid var(--line)}
+.m-hero{text-align:center;padding:4rem 1.5rem 2rem}
+.m-hero h2{font-size:clamp(2.8rem,8vw,5rem);line-height:1.05;margin:0}
+.m-hero h2 em{color:var(--pink)}
+.m-hero p{max-width:34rem;margin:1.2rem auto 0;color:var(--muted);font-size:1.1rem}
+.legend{display:flex;justify-content:center;gap:1.5rem;margin-top:1.2rem;font-size:.9rem;color:var(--muted)}
+.legend span::before,.m-main li b::before{content:"";display:inline-block;width:.75rem;height:.75rem;border:1.5px solid var(--veg);border-radius:2px;background:radial-gradient(circle,var(--veg) 0 35%,transparent 40%);margin-right:.5rem;vertical-align:-1px}
+.legend .n::before,.m-main li.nv b::before{border-color:var(--nv);background:radial-gradient(circle,var(--nv) 0 35%,transparent 40%)}
+.jump{position:sticky;top:var(--hh);z-index:10;display:flex;gap:.5rem;overflow-x:auto;padding:.8rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.jump a{flex:none;padding:.45rem 1rem;border-radius:2rem;background:var(--pink-soft);text-decoration:none;font-size:.9rem;font-weight:500}
+.jump a:hover{background:var(--pink);color:#fff}
+.m-main{max-width:70rem;margin:0 auto;padding:0 1.5rem 3rem}
+.m-main section{padding:3.5rem 0 .5rem}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem;margin-bottom:1.5rem}
+.m-main h2{font-size:clamp(2rem,5vw,3rem);margin:0;line-height:1.1}
+.head p{margin:0;color:var(--muted);font:italic 1rem 'Playfair Display',serif}
+.m-main ul{list-style:none;margin:0;padding:0;display:grid;gap:0 3.5rem;grid-template-columns:1fr}
+@media(min-width:48rem){.m-main ul{grid-template-columns:1fr 1fr}}
+.m-main li{display:grid;grid-template-columns:1fr auto;column-gap:1rem;padding:.9rem 0;border-bottom:1px dashed var(--line)}
+.m-main li b{font-weight:600}
+.m-main li small{grid-column:1;color:var(--muted);font-size:.9rem}
+.m-main li i{grid-row:1;grid-column:2;font-style:normal;font-weight:600;color:var(--pink)}
+.m-main .india{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.5rem 1.5rem 1rem;margin-top:3.5rem}
+.m-main .india section{padding:0}
+.note{margin-top:3rem;text-align:center;color:var(--muted);font-size:.9rem}
+/* gallery, quote, visit */
+.ambience-section{max-width:76rem;margin:0 auto;padding:5rem 1.5rem;display:grid;gap:3rem}
+@media(min-width:56rem){.ambience-section{grid-template-columns:1fr 1.5fr;align-items:center}}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.gallery-item{padding:0;border:0;background:none;cursor:zoom-in;border-radius:1.2rem;overflow:hidden}
+.gallery-item img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-quote{grid-column:1/-1;order:3;text-align:center;font:italic clamp(1.5rem,3vw,2.2rem)/1.3 'Playfair Display',serif;color:var(--pink);padding:1rem}
+.quote-section{display:grid;background:var(--ink);color:#fff}
+@media(min-width:56rem){.quote-section{grid-template-columns:1fr 1fr}}
+.quote-image img{width:100%;height:100%;min-height:20rem;object-fit:cover}
+.quote-content{padding:4rem 2rem;display:flex;flex-direction:column;justify-content:center;font:italic clamp(1.8rem,4vw,2.8rem)/1.25 'Playfair Display',serif}
+.quote-content p{margin:0}.quote-content span{color:var(--pink);font-size:2rem;margin-top:1rem}
+.visit-section{position:relative;overflow:hidden;background:var(--pink-soft);padding:6rem 1.5rem 8rem;text-align:center}
+.visit-content{position:relative;z-index:1;max-width:36rem;margin:0 auto}
+.visit-hours{font-weight:600}
+.visit-content small{display:block;margin-top:1.5rem;color:var(--muted)}
+.visit-decoration{position:absolute;left:0;right:0;bottom:-1rem;display:flex;justify-content:center;gap:2rem;font:italic clamp(4rem,16vw,12rem)/1 'Playfair Display',serif;color:rgba(232,112,143,.2);pointer-events:none}
+.footer{text-align:center;padding:3rem 1.5rem;background:var(--ink);color:#F5DDE3}
+.footer-logo{font-size:1.8rem;text-decoration:none}.footer-logo span{color:var(--pink)}
+.footer p{margin:.5rem 0}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem;margin:1rem 0 1.5rem}
+.footer small{opacity:.7}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(74,31,46,.92);display:none;align-items:center;justify-content:center;padding:2rem}
+.lightbox.open{display:flex}
+.lightbox img{max-height:90vh;max-width:100%;border-radius:1rem}
+.lightbox-close{position:absolute;top:1rem;right:1.5rem;background:none;border:0;color:#fff;font-size:2.5rem;cursor:pointer}
+.back-to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:20;width:2.8rem;height:2.8rem;border:0;border-radius:50%;background:var(--pink);color:#fff;font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.back-to-top.show{opacity:1;pointer-events:auto}
+.js .reveal{opacity:0;transform:translateY(1rem);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+    
 </head>
 
 <body>
@@ -52,10 +172,10 @@
 
             <div class="nav-links" id="nav-links">
                 <a href="#home">Home</a>
-                <a href="menu.html">Menu</a>
-                <a href="about.html">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#story">About</a>
                 <a href="#gallery">Gallery</a>
-                <a href="contact.html">Contact</a>
+                <a href="#visit">Contact</a>
             </div>
 
             <a href="#visit" class="nav-cta">
@@ -145,7 +265,7 @@
                         feels like home.
                     </p>
 
-                    <a href="about.html"
+                    <a href="#story"
                        class="button button-pink">
                         Our Story →
                     </a>
@@ -189,7 +309,7 @@
                     to make every visit special.
                 </p>
 
-                <a href="menu.html"
+                <a href="#menu"
                    class="menu-view-link">
                     View Full Menu →
                 </a>
@@ -199,7 +319,7 @@
             <div class="menu-grid">
 
                 <!-- SIGNATURE COFFEES -->
-                <a href="menu.html#coffee"
+                <a href="#coffee"
                    class="menu-card reveal">
 
                     <div class="menu-image">
@@ -222,7 +342,7 @@
 
 
                 <!-- DECADENT DESSERTS -->
-                <a href="menu.html#desserts"
+                <a href="#desserts"
                    class="menu-card reveal">
 
                     <div class="menu-image">
@@ -245,12 +365,12 @@
 
 
                 <!-- ALL-DAY BITES -->
-                <a href="menu.html#food"
+                <a href="#food"
                    class="menu-card reveal">
 
                     <div class="menu-image">
                         <img
-                          src="images/croissant-sandwich.jpg"
+                          src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85"
                           alt="Golden croissant sandwich"
                           loading="lazy">
                     </div>
@@ -268,7 +388,7 @@
 
 
                 <!-- REFRESHING SIPS -->
-                <a href="menu.html#drinks"
+                <a href="#drinks"
                    class="menu-card reveal">
 
                     <div class="menu-image">
@@ -294,7 +414,175 @@
         </section>
 
 
-        <!-- AMBIENCE AND GALLERY -->
+        <!-- FULL MENU -->
+<div class="menu-full" id="menu">
+<div class="m-hero">
+  <h2>Our <em>menu</em></h2>
+  <p>Italian classics made the slow way, a little Indian comfort for the cold nights, and coffee whenever you need it.</p>
+  <div class="legend"><span>Vegetarian</span><span class="n">Non-vegetarian</span></div>
+</div>
+
+<nav class="jump" aria-label="Menu sections">
+  <a href="#coffee">Coffee</a><a href="#food">Antipasti</a><a href="#pizza">Pizza</a><a href="#pasta">Pasta</a><a href="#mains">Risotto & Mains</a><a href="#indian">Indian Corner</a><a href="#desserts">Desserts</a><a href="#drinks">Drinks</a>
+</nav>
+
+
+<div class="m-main">
+
+<section id="coffee">
+  <div class="head"><h2>Coffee</h2><p>bold brews, sweeter days</p></div>
+  <ul>
+    <li><b>Espresso</b><i>₹149</i><small>Single or doppio, short and strong</small></li>
+    <li><b>Americano</b><i>₹169</i></li>
+    <li><b>Cappuccino</b><i>₹199</i><small>Equal parts espresso, milk and foam</small></li>
+    <li><b>Caffè Latte</b><i>₹209</i></li>
+    <li><b>Flat White</b><i>₹219</i></li>
+    <li><b>Macchiato</b><i>₹169</i><small>Espresso marked with a spoon of foam</small></li>
+    <li><b>Cortado</b><i>₹189</i></li>
+    <li><b>Mocha</b><i>₹239</i><small>Espresso, dark chocolate, steamed milk</small></li>
+    <li><b>Marocchino</b><i>₹229</i><small>Espresso, cocoa and milk foam in a small glass</small></li>
+    <li><b>Caffè Shakerato</b><i>₹219</i><small>Shaken over ice until frothy</small></li>
+    <li><b>Iced Latte</b><i>₹229</i></li>
+    <li><b>South Indian Filter Coffee</b><i>₹149</i><small>Frothy, strong and sweet, served in a steel tumbler</small></li>
+  </ul>
+</section>
+
+<section id="food">
+  <div class="head"><h2>Antipasti</h2><p>to begin, slowly</p></div>
+  <ul>
+    <li><b>Bruschetta al Pomodoro</b><i>₹249</i><small>Toasted ciabatta, tomato, basil, garlic, olive oil</small></li>
+    <li><b>Caprese</b><i>₹329</i><small>Fresh mozzarella, tomato, basil</small></li>
+    <li><b>Arancini</b><i>₹299</i><small>Crisp rice balls filled with mozzarella</small></li>
+    <li><b>Focaccia al Rosmarino</b><i>₹229</i><small>Warm, with rosemary and sea salt</small></li>
+    <li><b>Pane all'Aglio</b><i>₹199</i><small>Garlic bread, with melted cheese +₹50</small></li>
+    <li><b>Minestrone</b><i>₹279</i><small>Slow-cooked vegetable and bean soup</small></li>
+    <li><b>Burrata e Pomodorini</b><i>₹429</i><small>Burrata, cherry tomatoes, basil oil</small></li>
+    <li class="nv"><b>Prosciutto e Melone</b><i>₹449</i><small>Cured ham with sweet melon</small></li>
+    <li class="nv"><b>Calamari Fritti</b><i>₹399</i><small>Lightly fried squid, lemon, aioli</small></li>
+    <li class="nv"><b>Carpaccio di Manzo</b><i>₹479</i><small>Thin-sliced beef, rocket, parmesan</small></li>
+    <li class="nv"><b>Antipasto Misto</b><i>₹549</i><small>Cured meats, cheeses, olives, grilled vegetables</small></li>
+    <li><b>Insalata Caprese di Casa</b><i>₹299</i><small>Rocket, pear, walnuts, parmesan</small></li>
+  </ul>
+</section>
+
+<section id="pizza">
+  <div class="head"><h2>Pizza</h2><p>wood-fired style, thin and blistered</p></div>
+  <ul>
+    <li><b>Margherita</b><i>₹349</i><small>Tomato, mozzarella, basil</small></li>
+    <li><b>Marinara</b><i>₹299</i><small>Tomato, garlic, oregano, no cheese</small></li>
+    <li><b>Quattro Formaggi</b><i>₹449</i><small>Mozzarella, gorgonzola, fontina, parmesan</small></li>
+    <li><b>Funghi</b><i>₹399</i><small>Mushrooms, mozzarella, thyme</small></li>
+    <li><b>Ortolana</b><i>₹419</i><small>Grilled zucchini, peppers, aubergine, olives</small></li>
+    <li><b>Napoli</b><i>₹399</i><small>Tomato, mozzarella, olives, capers</small></li>
+    <li class="nv"><b>Diavola</b><i>₹469</i><small>Spicy salami, chilli, mozzarella</small></li>
+    <li class="nv"><b>Capricciosa</b><i>₹489</i><small>Ham, mushrooms, artichokes, olives</small></li>
+    <li class="nv"><b>Prosciutto e Rucola</b><i>₹519</i><small>Cured ham, rocket, parmesan shavings</small></li>
+    <li class="nv"><b>Quattro Stagioni</b><i>₹499</i><small>Four sections: ham, mushrooms, artichokes, olives</small></li>
+    <li><b>Calzone</b><i>₹429</i><small>Folded pizza with ricotta, mozzarella, spinach</small></li>
+    <li><b>Pizza Bianca al Tartufo</b><i>₹549</i><small>No tomato, mozzarella, mushrooms, truffle oil</small></li>
+  </ul>
+</section>
+
+<section id="pasta">
+  <div class="head"><h2>Pasta</h2><p>made fresh, never rushed</p></div>
+  <ul>
+    <li><b>Spaghetti Aglio e Olio</b><i>₹339</i><small>Garlic, chilli, olive oil, parsley</small></li>
+    <li><b>Cacio e Pepe</b><i>₹399</i><small>Pecorino, black pepper, pasta water</small></li>
+    <li><b>Penne all'Arrabbiata</b><i>₹359</i><small>Spicy tomato sauce</small></li>
+    <li><b>Pasta alla Norma</b><i>₹399</i><small>Tomato, fried aubergine, ricotta salata</small></li>
+    <li><b>Spaghetti alla Puttanesca</b><i>₹379</i><small>Olives, capers, tomato, garlic</small></li>
+    <li><b>Penne alla Vodka</b><i>₹419</i><small>Creamy tomato sauce</small></li>
+    <li><b>Fettuccine Alfredo</b><i>₹429</i><small>Butter, cream, parmesan</small></li>
+    <li><b>Trofie al Pesto Genovese</b><i>₹429</i><small>Basil, pine nuts, parmesan, olive oil</small></li>
+    <li><b>Gnocchi al Pomodoro</b><i>₹419</i><small>Potato dumplings, tomato, basil</small></li>
+    <li><b>Ravioli Ricotta e Spinaci</b><i>₹469</i><small>Sage butter sauce</small></li>
+    <li><b>Lasagna di Verdure</b><i>₹449</i><small>Layered vegetables, béchamel, tomato</small></li>
+    <li class="nv"><b>Spaghetti alla Carbonara</b><i>₹469</i><small>Egg, pecorino, cured pork, black pepper</small></li>
+    <li class="nv"><b>Bucatini all'Amatriciana</b><i>₹459</i><small>Tomato, cured pork, pecorino</small></li>
+    <li class="nv"><b>Tagliatelle al Ragù</b><i>₹479</i><small>Slow-cooked meat sauce, Bolognese style</small></li>
+    <li class="nv"><b>Lasagna al Forno</b><i>₹499</i><small>Meat ragù, béchamel, parmesan</small></li>
+    <li class="nv"><b>Spaghetti alle Vongole</b><i>₹549</i><small>Clams, white wine, garlic, parsley</small></li>
+  </ul>
+</section>
+
+<section id="mains">
+  <div class="head"><h2>Risotto & Mains</h2><p>for the hungry hours</p></div>
+  <ul>
+    <li><b>Risotto ai Funghi</b><i>₹449</i><small>Mushrooms, parmesan, thyme</small></li>
+    <li><b>Risotto alla Milanese</b><i>₹429</i><small>Saffron, butter, parmesan</small></li>
+    <li><b>Melanzane alla Parmigiana</b><i>₹429</i><small>Baked aubergine, tomato, mozzarella</small></li>
+    <li><b>Polenta con Funghi</b><i>₹379</i><small>Creamy polenta, roasted mushrooms</small></li>
+    <li class="nv"><b>Pollo alla Parmigiana</b><i>₹519</i><small>Crumbed chicken, tomato, mozzarella</small></li>
+    <li class="nv"><b>Pollo alla Cacciatora</b><i>₹519</i><small>Braised chicken, tomato, peppers, olives</small></li>
+    <li class="nv"><b>Chicken Piccata</b><i>₹519</i><small>Lemon, capers, white wine sauce</small></li>
+    <li class="nv"><b>Saltimbocca alla Romana</b><i>₹579</i><small>Chicken, cured ham, sage</small></li>
+    <li class="nv"><b>Ossobuco con Risotto</b><i>₹749</i><small>Braised lamb shank, saffron risotto</small></li>
+    <li class="nv"><b>Frittura di Mare</b><i>₹649</i><small>Fried prawns, squid and fish</small></li>
+    <li><b>Patate al Forno</b><i>₹199</i><small>Rosemary roast potatoes, side</small></li>
+    <li><b>Verdure Grigliate</b><i>₹229</i><small>Grilled seasonal vegetables, side</small></li>
+  </ul>
+</section>
+
+<div class="india">
+<section id="indian">
+  <div class="head"><h2>Indian Corner</h2><p>comfort food, after hours</p></div>
+  <ul>
+    <li><b>Samosa Chaat</b><i>₹189</i><small>Crushed samosa, chole, yoghurt, chutneys</small></li>
+    <li><b>Paneer Tikka</b><i>₹329</i><small>Clay-oven marinated paneer, mint chutney</small></li>
+    <li><b>Dal Makhani & Jeera Rice</b><i>₹349</i><small>Slow-cooked black lentils, butter, cream</small></li>
+    <li><b>Chole Bhature</b><i>₹279</i><small>Spiced chickpeas with fluffy fried bread</small></li>
+    <li><b>Pav Bhaji</b><i>₹249</i><small>Buttery mashed vegetables, toasted pav</small></li>
+    <li><b>Aloo Paratha</b><i>₹199</i><small>Stuffed flatbread, curd, pickle, butter</small></li>
+    <li><b>Veg Dum Biryani</b><i>₹379</i><small>Fragrant basmati, vegetables, raita</small></li>
+    <li class="nv"><b>Butter Chicken & Naan</b><i>₹499</i><small>Creamy tomato gravy, buttered naan</small></li>
+    <li class="nv"><b>Chicken Dum Biryani</b><i>₹449</i><small>Slow-cooked with whole spices, raita</small></li>
+    <li class="nv"><b>Chicken Tikka</b><i>₹399</i><small>Smoky grilled chicken, mint chutney</small></li>
+  </ul>
+</section>
+</div>
+
+<section id="desserts">
+  <div class="head"><h2>Desserts</h2><p>treat yourself, always</p></div>
+  <ul>
+    <li><b>Tiramisù</b><i>₹329</i><small>Espresso-soaked savoiardi, mascarpone, cocoa</small></li>
+    <li><b>Panna Cotta</b><i>₹299</i><small>Vanilla cream, berry compote</small></li>
+    <li><b>Cannoli Siciliani</b><i>₹279</i><small>Crisp shells, sweet ricotta, pistachio</small></li>
+    <li><b>Affogato</b><i>₹249</i><small>Vanilla gelato drowned in hot espresso</small></li>
+    <li><b>Gelato</b><i>₹199</i><small>Ask for today's flavours, two scoops</small></li>
+    <li><b>Torta della Nonna</b><i>₹299</i><small>Custard tart with pine nuts</small></li>
+    <li><b>Cassata Siciliana</b><i>₹329</i><small>Sponge, ricotta, candied fruit</small></li>
+    <li><b>Chocolate Fondant</b><i>₹349</i><small>Warm centre, served with gelato</small></li>
+    <li><b>Gulab Jamun with Gelato</b><i>₹249</i><small>Our favourite mash-up of the two kitchens</small></li>
+    <li><b>Gajar Halwa</b><i>₹229</i><small>Warm carrot pudding, nuts, a little cream</small></li>
+    <li><b>Pistachio Kulfi</b><i>₹199</i></li>
+    <li><b>Zeppole</b><i>₹229</i><small>Little fried dough with powdered sugar</small></li>
+  </ul>
+</section>
+
+<section id="drinks">
+  <div class="head"><h2>Refreshing Sips</h2><p>for brighter nights</p></div>
+  <ul>
+    <li><b>Masala Chai</b><i>₹129</i><small>Ginger, cardamom, strong tea, hot milk</small></li>
+    <li><b>Hot Chocolate</b><i>₹229</i><small>Thick and dark, with whipped cream</small></li>
+    <li><b>Limonata</b><i>₹179</i><small>Sicilian-style lemonade</small></li>
+    <li><b>Aranciata Fresca</b><i>₹189</i><small>Fresh orange soda</small></li>
+    <li><b>Mango Lassi</b><i>₹189</i></li>
+    <li><b>Sweet Lassi</b><i>₹149</i></li>
+    <li><b>Masala Chaas</b><i>₹129</i><small>Spiced buttermilk</small></li>
+    <li><b>Rose Spritz</b><i>₹229</i><small>Rose, lime, soda (no alcohol)</small></li>
+    <li><b>Peach Iced Tea</b><i>₹179</i></li>
+    <li><b>Sparkling Water</b><i>₹129</i></li>
+    <li><b>Fresh Lime Soda</b><i>₹129</i><small>Sweet, salted or mixed</small></li>
+    <li><b>Strawberry Cold Brew</b><i>₹239</i></li>
+  </ul>
+</section>
+
+<p class="note">Sample menu and prices for an academic project. Please let us know about any allergies before ordering.</p>
+
+</div>
+</div>
+
+<!-- AMBIENCE AND GALLERY -->
         <section class="ambience-section" id="gallery">
 
             <div class="ambience-intro reveal">
@@ -404,7 +692,7 @@
                     10:00 AM – 11:00 PM
                 </p>
 
-                <a href="contact.html"
+                <a href="#visit"
                    class="button button-outline">
                     Plan Your Visit →
                 </a>
@@ -440,10 +728,10 @@
 
         <div class="footer-links">
             <a href="#home">Home</a>
-            <a href="menu.html">Menu</a>
-            <a href="about.html">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#story">About</a>
             <a href="#gallery">Gallery</a>
-            <a href="contact.html">Contact</a>
+            <a href="#visit">Contact</a>
         </div>
 
         <small>
@@ -481,6 +769,25 @@
             aria-label="Back to top">
         ↑
     </button>
-
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s);
+const tg=$('.menu-toggle'),nl=$('#nav-links');
+tg.addEventListener('click',()=>{const o=nl.classList.toggle('open');tg.setAttribute('aria-expanded',o)});
+nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');tg.setAttribute('aria-expanded',false)}});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+const lb=$('#lightbox'),lbi=$('#lightbox-image');
+const closeLb=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true')};
+document.querySelectorAll('.gallery-item').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false')}));
+lb.addEventListener('click',e=>{if(e.target!==lbi)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+const bt=$('.back-to-top');
+addEventListener('scroll',()=>bt.classList.toggle('show',scrollY>800),{passive:true});
+bt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+$('#year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
