@@ -218,5 +218,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
+    // CONTACT FORM
 
+    const contactForm = document.querySelector(".contact-form");
+    const formStatus = document.getElementById("form-status");
+
+    if (contactForm && formStatus) {
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            formStatus.classList.add("show");
+            contactForm.reset();
+        });
+    }
 });
